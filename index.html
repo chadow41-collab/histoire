@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Plume AI, votre atelier créatif pour imaginer, écrire et explorer des histoires avec l'intelligence artificielle.">
+  <title>Plume AI — L'atelier des histoires</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page-link="home" aria-label="Plume AI, accueil">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25.8 5.2C17 5 9.5 8.3 7 15.1c-1.6 4.2.4 8.1 4.4 8.9 6.7 1.4 12.8-7.5 14.4-18.8Z" fill="currentColor"/><path d="M5.2 27.1c4.3-7.2 9.4-11.9 16.3-16.5" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">plume<span>ai</span></span>
+      </a>
+
+      <button class="new-story-button" id="newStoryButton" type="button">
+        <span class="plus-icon">＋</span>
+        <span>Nouvelle histoire</span>
+        <span class="shortcut">N</span>
+      </button>
+
+      <div class="nav-group">
+        <p class="nav-label">Espace créatif</p>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <button class="nav-item active" type="button" data-page-link="home"><span class="nav-icon">⌂</span><span>Découvrir</span></button>
+          <button class="nav-item" type="button" data-page-link="writer"><span class="nav-icon">✎</span><span>Atelier d'écriture</span></button>
+          <button class="nav-item" type="button" data-page-link="research"><span class="nav-icon">⌕</span><span>Recherche web</span><span class="nav-pill">IA</span></button>
+          <button class="nav-item" type="button" data-page-link="library"><span class="nav-icon">▤</span><span>Ma bibliothèque</span><span class="nav-count" id="libraryCount">0</span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-stars">✦ ✧</div>
+          <p class="note-title">Une idée en tête ?</p>
+          <p class="note-copy">Même une petite étincelle peut devenir une grande histoire.</p>
+          <button type="button" class="note-link" data-page-link="writer">Lancer l'atelier <span>→</span></button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">P</div>
+          <div class="profile-copy"><strong>Mon espace</strong><span>Atelier personnel</span></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumbs"><span>Votre espace</span><span class="crumb-slash">/</span><strong id="currentSection">Découvrir</strong></div>
+        <div class="topbar-right">
+          <span class="connection-status"><i></i> Atelier prêt</span>
+          <span class="topbar-divider"></span>
+          <div class="top-avatar">P</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page active" id="homePage" data-page="home">
+          <div class="welcome-line"><span class="eyebrow-dot"></span> BIENVENUE DANS VOTRE ATELIER</div>
+          <section class="hero">
+            <div class="hero-content">
+              <div class="hero-kicker"><span>✦</span> L'IMAGINATION SANS FRONTIÈRES</div>
+              <h1>Les idées deviennent<br><em>des histoires.</em></h1>
+              <p>Un personnage, un lieu, une émotion… Laissez votre imagination prendre la plume. Votre prochain univers commence ici.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" type="button" data-page-link="writer">Créer une histoire <span>↗</span></button>
+                <button class="button button-quiet" type="button" data-page-link="research"><span class="sparkle">✧</span> Explorer le réel</button>
+              </div>
+              <div class="hero-footnote"><span class="tiny-shield">✦</span> Vos créations restent dans votre navigateur.</div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="art-glow"></div>
+              <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-spark spark-c">·</div>
+              <div class="book-back"></div>
+              <div class="book-front"><div class="book-cover-line"></div><div class="book-flower">✳</div><div class="book-title">Là où<br>naissent<br>les mondes</div><div class="book-author">UNE HISTOIRE À ÉCRIRE</div></div>
+              <div class="floating-quote"><span>“</span><div>Chaque histoire<br>est une porte.</div></div>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Statistiques de votre atelier">
+            <article class="stat-card"><div class="stat-icon lilac">✎</div><div><span class="stat-label">Histoires créées</span><strong id="statStories">0</strong><span class="stat-caption">Votre collection grandit</span></div></article>
+            <article class="stat-card"><div class="stat-icon peach">Aa</div><div><span class="stat-label">Mots imaginés</span><strong id="statWords">0</strong><span class="stat-caption">Chaque mot compte</span></div></article>
+            <article class="stat-card"><div class="stat-icon mint">✧</div><div><span class="stat-label">Inspirations</span><strong>∞</strong><span class="stat-caption">À portée de plume</span></div></article>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading"><div><span class="section-overline">POUR COMMENCER</span><h2>Quelle histoire vous ressemble ?</h2><p>Choisissez une ambiance, on s'occupe du premier paragraphe.</p></div><button class="text-link" type="button" data-page-link="writer">Tout personnaliser <span>→</span></button></div>
+            <div class="genre-grid">
+              <button class="genre-card genre-fantasy" type="button" data-prompt="Une apprentie cartographe découvre une carte qui se redessine chaque nuit et révèle des lieux qui n'existent pas encore." data-genre="fantasy"><span class="genre-symbol">✧</span><span class="genre-name">Fantasy</span><span class="genre-description">Des mondes extraordinaires</span><span class="genre-arrow">↗</span></button>
+              <button class="genre-card genre-mystery" type="button" data-prompt="Dans un petit village côtier, toutes les horloges s'arrêtent à la même minute. Une enquêtrice veut comprendre pourquoi." data-genre="mystere"><span class="genre-symbol">⌕</span><span class="genre-name">Mystère</span><span class="genre-description">Des secrets à découvrir</span><span class="genre-arrow">↗</span></button>
+              <button class="genre-card genre-scifi" type="button" data-prompt="Sur une station spatiale isolée, une botaniste reçoit des messages provenant d'une planète qui n'a jamais été découverte." data-genre="science-fiction"><span class="genre-symbol">✳</span><span class="genre-name">Science-fiction</span><span class="genre-description">Demain, autrement</span><span class="genre-arrow">↗</span></button>
+              <button class="genre-card genre-fable" type="button" data-prompt="Un renard qui collectionne les rêves perd le plus précieux d'entre eux et part à sa recherche." data-genre="conte"><span class="genre-symbol">❋</span><span class="genre-name">Conte merveilleux</span><span class="genre-description">La magie des possibles</span><span class="genre-arrow">↗</span></button>
+            </div>
+          </section>
+
+          <section class="section-block recent-block">
+            <div class="section-heading"><div><span class="section-overline">VOTRE UNIVERS</span><h2>Reprendre le fil</h2></div><button class="text-link" type="button" data-page-link="library">Voir la bibliothèque <span>→</span></button></div>
+            <div id="recentStories" class="recent-grid"><div class="empty-recent"><span>✧</span><div><strong>Votre première histoire vous attend</strong><p>Les récits que vous créez apparaîtront ici.</p></div><button type="button" data-page-link="writer">Commencer →</button></div></div>
+          </section>
+        </section>
+
+        <section class="page" id="writerPage" data-page="writer">
+          <div class="page-intro"><span class="section-overline">L'ATELIER D'ÉCRITURE</span><h1>Votre imagination,<br><em>notre terrain de jeu.</em></h1><p>Décrivez votre idée. Ajustez l'ambiance. Et laissez l'histoire prendre forme.</p></div>
+          <div class="writer-layout">
+            <section class="form-panel">
+              <div class="panel-heading"><span class="panel-number">01</span><div><h2>Le point de départ</h2><p>Tout commence par une idée.</p></div></div>
+              <label class="field-label" for="storyIdea">Votre idée d'histoire <span class="required-mark">*</span></label>
+              <textarea id="storyIdea" class="idea-input" maxlength="1800" placeholder="Ex. : Une jeune horlogère découvre que les montres qu'elle répare contiennent les souvenirs de leurs anciens propriétaires…"></textarea>
+              <div class="field-hint"><span>Pas besoin d'avoir toute l'intrigue en tête.</span><span id="ideaCounter">0 / 1800</span></div>
+
+              <div class="form-divider"></div>
+              <div class="panel-heading compact"><span class="panel-number">02</span><div><h2>Votre univers</h2><p>Quelques choix pour donner le ton.</p></div></div>
+              <div class="field-grid">
+                <div class="field-group"><label class="field-label" for="genreSelect">Genre littéraire</label><select class="select-input" id="genreSelect"><option value="fantasy">Fantasy</option><option value="science-fiction">Science-fiction</option><option value="mystere">Mystère / Enquête</option><option value="aventure">Aventure</option><option value="romance">Romance</option><option value="conte">Conte merveilleux</option><option value="thriller">Thriller</option><option value="drame">Drame</option><option value="historique">Historique</option><option value="libre">Surprenez-moi</option></select></div>
+                <div class="field-group"><label class="field-label" for="styleSelect">Style d'écriture</label><select class="select-input" id="styleSelect"><option value="Poétique et imagé">Poétique et imagé</option><option value="Cinématographique">Cinématographique</option><option value="Littéraire et immersif">Littéraire et immersif</option><option value="Simple et chaleureux">Simple et chaleureux</option><option value="Sombre et atmosphérique">Sombre et atmosphérique</option><option value="Humoristique et rythmé">Humoristique et rythmé</option><option value="Conte classique">Conte classique</option></select></div>
+                <div class="field-group"><label class="field-label" for="audienceSelect">Public visé</label><select class="select-input" id="audienceSelect"><option value="Adolescents et adultes">Adolescents et adultes</option><option value="Enfants (7–10 ans)">Enfants (7–10 ans)</option><option value="Jeunesse (11–15 ans)">Jeunesse (11–15 ans)</option><option value="Adultes">Adultes</option><option value="Tous publics">Tous publics</option></select></div>
+                <div class="field-group"><label class="field-label" for="toneSelect">Ambiance</label><select class="select-input" id="toneSelect"><option value="Émerveillante et pleine d'espoir">Émerveillante</option><option value="Épique et intense">Épique</option><option value="Mystérieuse et intrigante">Mystérieuse</option><option value="Douce et réconfortante">Douce</option><option value="Mélancolique et profonde">Mélancolique</option><option value="Drôle et légère">Drôle</option><option value="Tendue et palpitante">Palpitante</option></select></div>
+              </div>
+
+              <div class="form-divider"></div>
+              <div class="panel-heading compact"><span class="panel-number">03</span><div><h2>La longueur du récit</h2><p>Vous pourrez toujours prolonger l'histoire ensuite.</p></div></div>
+              <div class="length-options" role="group" aria-label="Longueur de l'histoire">
+                <label class="length-option"><input type="radio" name="length" value="short"><span class="length-check"></span><span class="length-copy"><strong>Nouvelle</strong><small>5 min · 500–800 mots</small></span></label>
+                <label class="length-option selected"><input type="radio" name="length" value="medium" checked><span class="length-check"></span><span class="length-copy"><strong>Récit</strong><small>10 min · 1 000–1 400 mots</small></span><span class="length-recommend">POPULAIRE</span></label>
+                <label class="length-option"><input type="radio" name="length" value="long"><span class="length-check"></span><span class="length-copy"><strong>Grande histoire</strong><small>20 min · 1 800–2 400 mots</small></span></label>
+              </div>
+
+              <div class="research-toggle">
+                <div class="research-toggle-icon">⌕</div>
+                <div class="research-toggle-copy"><strong>Ancrer l'histoire dans le réel</strong><span>L'IA peut rechercher des faits et des inspirations sur le web.</span></div>
+                <label class="switch" aria-label="Activer la recherche web"><input id="researchToggle" type="checkbox"><span class="switch-slider"></span></label>
+              </div>
+              <button class="button button-primary generate-button" id="generateButton" type="button"><span class="generate-star">✦</span><span>Donner vie à mon histoire</span><span class="button-arrow">↗</span></button>
+              <p class="privacy-note"><span>♧</span> Votre clé API reste sur le serveur. Vos textes sont enregistrés dans ce navigateur.</p>
+            </section>
+
+            <section class="story-panel" id="storyPanel">
+              <div class="story-empty" id="storyEmpty">
+                <div class="empty-illustration"><div class="empty-paper"><span>✧</span><i></i><i></i><i></i></div><div class="empty-pencil">✎</div><div class="empty-star one">✦</div><div class="empty-star two">✧</div></div>
+                <span class="section-overline">LA PAGE EST À VOUS</span>
+                <h2>Votre histoire<br>n'a pas encore de mots.</h2>
+                <p>Remplissez les quelques détails à gauche. Votre récit apparaîtra ici, prêt à être lu, sauvegardé ou téléchargé.</p>
+                <div class="empty-tip"><span>✦</span> Astuce : un personnage + un désir + un obstacle = un début prometteur.</div>
+              </div>
+              <div class="story-result" id="storyResult" hidden>
+                <div class="story-result-top"><span class="result-label"><i></i> VOTRE NOUVEAU RÉCIT</span><div class="result-actions"><button class="icon-button" id="copyStoryButton" type="button" title="Copier le texte" aria-label="Copier le texte">▣</button><button class="icon-button" id="downloadStoryButton" type="button" title="Télécharger" aria-label="Télécharger">↓</button><button class="icon-button" id="saveStoryButton" type="button" title="Enregistrer" aria-label="Enregistrer">♡</button></div></div>
+                <div class="story-meta" id="storyMeta"></div>
+                <h2 class="story-title" id="storyTitle"></h2>
+                <div class="story-body" id="storyBody"></div>
+                <div class="sources-block" id="storySources" hidden><div class="sources-heading">✧ Sources & inspirations</div><div class="sources-list" id="storySourcesList"></div></div>
+                <div class="story-footer"><span id="storyWordCount"></span><button type="button" class="text-link" id="rewriteButton">Créer une autre version ↗</button></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="researchPage" data-page="research">
+          <div class="page-intro"><span class="section-overline">EXPLORER LE MONDE</span><h1>La curiosité est<br><em>un super-pouvoir.</em></h1><p>Faites des recherches sur le web, rassemblez des faits et trouvez de nouvelles pistes pour vos récits.</p></div>
+          <section class="research-hero">
+            <div class="research-orb">⌕</div><div><span class="section-overline">RECHERCHE ASSISTÉE PAR IA</span><h2>Partir à la découverte</h2><p>Posez une question, explorez un sujet ou documentez un détail de votre univers.</p></div>
+          </section>
+          <form class="research-form" id="researchForm">
+            <label class="field-label" for="researchQuery">Que souhaitez-vous explorer ?</label>
+            <div class="search-input-wrap"><span>⌕</span><input id="researchQuery" type="search" maxlength="500" placeholder="Ex. : Comment fonctionnait la navigation au XVe siècle ?"><button class="button button-primary" id="researchButton" type="submit">Rechercher <span>↗</span></button></div>
+            <div class="research-suggestions"><span>Idées :</span><button type="button" data-research="Les grandes routes commerciales de la soie au Moyen Âge">Routes de la soie</button><button type="button" data-research="Les mythes et légendes nordiques autour des aurores boréales">Mythologie nordique</button><button type="button" data-research="La vie quotidienne dans le Paris du XIXe siècle">Paris au XIXe siècle</button></div>
+          </form>
+          <section class="research-results" id="researchResults" hidden><div class="result-label"><i></i> RÉSULTATS DE RECHERCHE</div><div class="research-answer" id="researchAnswer"></div><div class="sources-block"><div class="sources-heading">✧ Sources consultées</div><div class="sources-list" id="researchSourcesList"></div></div></section>
+          <section class="research-disclaimer"><span>ⓘ</span><p>Les résultats sont générés à partir de pages web consultées par l'IA. Vérifiez les informations importantes auprès des sources originales. La recherche web peut entraîner des frais d'utilisation de l'API.</p></section>
+        </section>
+
+        <section class="page" id="libraryPage" data-page="library">
+          <div class="page-intro library-intro"><span class="section-overline">VOTRE COLLECTION</span><h1>Un monde de récits,<br><em>à portée de main.</em></h1><p>Retrouvez les histoires que vous avez choisies de conserver.</p><button class="button button-primary" type="button" data-page-link="writer">Écrire une nouvelle histoire <span>↗</span></button></div>
+          <div class="library-toolbar"><div><strong id="libraryHeading">Vos histoires</strong><span id="librarySubtitle">0 récit sauvegardé</span></div><label class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Rechercher dans vos titres…"></label></div>
+          <div id="libraryGrid" class="library-grid"></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>Plume AI <i>✦</i> Un atelier pour les esprits curieux.</span><span>Fait pour imaginer, explorer et raconter.</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+</body>
+</html>
