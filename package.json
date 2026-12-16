@@ -1,0 +1,13 @@
+{
+  "name": "plume-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Un atelier créatif francophone pour générer des histoires et faire des recherches web sourcées.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev",
+    "check": "node --check app.js && node --check api/generate.js && node --check api/research.js && node --check lib/openai.js"
+  }
+}
