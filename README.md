@@ -1,60 +1,104 @@
-# Plume AI — L'atelier des histoires
+# Plume AI — Version 1.0
 
-Plume AI est une application web francophone pour imaginer, écrire, documenter et conserver des histoires avec l'IA. Elle propose une interface responsive, un atelier d'écriture paramétrable, une recherche web avec sources, une bibliothèque locale et l'export des récits en texte brut.
+Plume AI est un atelier d'écriture francophone pour imaginer des récits, effectuer des recherches web documentées et conserver ses créations.
 
 ## Fonctionnalités
 
-- **Génération d'histoires** : idée de départ, genre, style, public, ambiance et longueur personnalisables.
-- **Recherche web** : recherche intégrée à la génération, ou recherche documentaire indépendante depuis l'espace Recherche.
-- **Sources consultables** : les annotations de citation de l'API sont transformées en liens cliquables.
-- **Variantes** : demander une autre version d'un récit sans simplement reformuler le premier.
-- **Bibliothèque personnelle** : sauvegarde dans le stockage local du navigateur, recherche dans les titres et les textes.
-- **Export et copie** : télécharger un récit en fichier .txt ou le copier.
-- **Interface responsive** : navigation latérale sur ordinateur, menu adapté aux mobiles.
-- **Clé protégée** : les appels OpenAI sont effectués depuis les fonctions serveur, jamais depuis le JavaScript du navigateur.
+- Génération d'histoires : genre, style, public, ambiance et longueur personnalisables.
+- Recherche web intégrée à la génération, avec liens des sources consultées.
+- Espace de recherche indépendant pour explorer un sujet et obtenir une synthèse sourcée.
+- Variantes de récits pour explorer d'autres intrigues à partir de la même idée.
+- Bibliothèque locale : enregistrer, retrouver, rechercher, copier et télécharger ses histoires.
+- Interface responsive, adaptée aux ordinateurs, tablettes et mobiles.
+- Clé OpenAI conservée côté serveur, jamais dans le navigateur.
+- Limitation basique du nombre de requêtes et en-têtes HTTP de sécurité.
 
-## Architecture
+## Démarrage en local
 
-- index.html, styles.css, app.js : interface front-end sans framework ni étape de compilation.
-- api/generate.js : fonction serveur de génération de récits.
-- api/research.js : fonction serveur de recherche documentaire.
-- lib/openai.js : client serveur minimal pour l'API OpenAI Responses.
-- vercel.json : configuration du déploiement et des en-têtes HTTP.
+Prérequis : Node.js 20 ou plus récent.
 
-La recherche web s'appuie sur l'outil web_search de l'API Responses. Les références renvoyées dans les annotations de l'API sont affichées sous la réponse.
+~~~bash
+git clone https://github.com/chadow41-collab/histoire.git
+cd histoire
+~~~
 
-## Déploiement recommandé : Vercel
+Créez un fichier .env à partir de .env.example, puis renseignez votre clé API :
 
-1. Ouvrez [Vercel](https://vercel.com/) et importez le dépôt GitHub chadow41-collab/histoire.
-2. Gardez les paramètres de déploiement par défaut : aucune commande de build n'est nécessaire.
-3. Dans **Project Settings → Environment Variables**, ajoutez :
-   - OPENAI_API_KEY : votre clé API OpenAI.
-   - OPENAI_MODEL : facultatif, modèle de rédaction. Par défaut : gpt-6.2-sol.
-   - OPENAI_RESEARCH_MODEL : facultatif, modèle de recherche. Par défaut : gpt-6.3-astra.
-4. Déployez le projet. Les fonctions présentes dans le dossier api/ seront publiées en même temps que le site.
+~~~env
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-6.2-sol
+OPENAI_RESEARCH_MODEL=gpt-6.3-astra
+PORT=3000
+~~~
 
-Après avoir modifié les variables d'environnement, relancez un déploiement pour appliquer les changements.
+Démarrez ensuite le serveur :
 
-## Lancer en local
+~~~bash
+npm install
+npm start
+~~~
 
-Prérequis : Node.js 20 ou plus récent et un compte Vercel.
+Ouvrez http://localhost:3000.
 
-1. Clonez le dépôt.
-2. Installez la CLI Vercel : npm install -g vercel.
-3. Copiez .env.example vers .env.local, puis renseignez OPENAI_API_KEY.
-4. Lancez npm run dev.
-5. Ouvrez l'adresse locale affichée par Vercel.
+Pour vérifier la syntaxe du projet : npm test.
 
-La commande npm run check vérifie la syntaxe JavaScript des fichiers du projet.
+## Déploiement Render
 
-## Coûts et sécurité
+Le dépôt est compatible avec un service web Node.js Render.
 
-- L'API OpenAI est facturée séparément de l'abonnement ChatGPT. Le compte API doit disposer d'un moyen de paiement ou d'un crédit utilisable.
-- Les recherches web peuvent entraîner des frais d'outil et de jetons supplémentaires. Consultez la tarification de l'API : https://platform.openai.com/pricing.
-- Ne placez jamais votre clé API dans app.js, dans une variable JavaScript publique ou dans un fichier versionné.
-- Les histoires sont enregistrées dans localStorage : elles restent dans le navigateur qui les a créées et ne sont pas synchronisées entre appareils.
-- Cette première version ne comporte pas de compte utilisateur ni de base de données distante. Toute personne pouvant accéder au site déployé peut appeler les fonctions IA ; configurez des limites de dépenses dans votre compte API et ajoutez une authentification avant une ouverture publique à grande échelle.
+- Repository : https://github.com/chadow41-collab/histoire
+- Branch : main
+- Runtime : Node
+- Build command : npm install
+- Start command : npm start
+- Health check path : /api/health
+- Region : Frankfurt (Europe)
 
-## Personnalisation
+Ajoutez ces variables d'environnement dans Render :
 
-Le front-end est volontairement léger pour faciliter les modifications. Les modèles peuvent être changés via les variables d'environnement. Les textes, genres, styles et choix de longueur de l'atelier sont définis dans index.html, app.js et api/generate.js.
+| Variable | Valeur |
+| --- | --- |
+| OPENAI_API_KEY | Votre clé API OpenAI (secrète) |
+| OPENAI_MODEL | gpt-6.2-sol |
+| OPENAI_RESEARCH_MODEL | gpt-6.3-astra |
+
+Ne publiez jamais votre clé API dans GitHub ni dans le code JavaScript exécuté dans le navigateur.
+
+## Déploiement Vercel
+
+Le projet garde aussi ses fonctions serverless dans le dossier api/ et sa configuration vercel.json. Vous pouvez importer le dépôt dans Vercel et définir les mêmes variables d'environnement dans Project Settings → Environment Variables. Après tout changement de variable, relancez un déploiement.
+
+## API
+
+- GET /api/health : indique si le serveur répond et si une clé API est configurée.
+- POST /api/generate : génère une histoire. Accepte idea, genre, style, audience, tone, length, useWebSearch et variation.
+- POST /api/research : recherche un sujet sur le web et produit une synthèse avec ses citations.
+
+La recherche web utilise l'outil web_search de l'API OpenAI Responses.
+
+## Coûts et limites
+
+L'API OpenAI est facturée séparément de l'abonnement ChatGPT. Les générations consomment des jetons et les recherches web peuvent ajouter des frais d'outil. Consultez la tarification de l'API : https://platform.openai.com/pricing.
+
+La bibliothèque de cette première version utilise le stockage local du navigateur : elle n'est pas synchronisée entre plusieurs appareils et peut être perdue si les données du navigateur sont effacées.
+
+Avant une ouverture publique à grande échelle, ajoutez une authentification, un quota utilisateur et une base de données distante. Protégez aussi votre compte API avec des plafonds de dépenses.
+
+## Arborescence
+
+~~~text
+.
+├── api/
+│   ├── generate.js
+│   └── research.js
+├── lib/
+│   └── openai.js
+├── app.js
+├── index.html
+├── styles.css
+├── favicon.svg
+├── server.js
+├── package.json
+├── vercel.json
+└── README.md
+~~~
